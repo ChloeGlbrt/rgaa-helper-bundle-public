@@ -2,3 +2,8 @@
 .env
 .idea/
 
+# Relais macOS (journal et numéro de processus)
+host-relay.log
+.host-relay.pid
+# Essai local avec une image construite sur cette machine
+docker-compose.override.yml

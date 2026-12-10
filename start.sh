@@ -57,6 +57,26 @@ fi
 
 "${compose[@]}" up -d
 
+# macOS : relais pour les serveurs de développement qui n'écoutent qu'en IPv6 (::1), que le conteneur ne peut
+# pas joindre. Il faut Node.js (déjà présent si l'on développe avec Angular, Vite...). Voir host-relay.mjs.
+relay=""
+if [ "$(uname -s)" = Darwin ]; then
+    if [ -f .host-relay.pid ]; then
+        old="$(cat .host-relay.pid)"
+        if ps -p "$old" -o command= 2>/dev/null | grep -q host-relay.mjs; then
+            kill "$old" 2>/dev/null || true
+        fi
+        rm -f .host-relay.pid
+    fi
+    if command -v node >/dev/null 2>&1; then
+        nohup node host-relay.mjs >host-relay.log 2>&1 &
+        echo $! >.host-relay.pid
+        relay=on
+    else
+        relay=missing
+    fi
+fi
+
 token="$(sed -n 's/^RGAA_API_TOKENS=//p' .env | head -n 1 | cut -d, -f1)"
 bind="$(sed -n 's/^RGAA_BIND_ADDRESS=//p' .env | head -n 1)"
 echo
@@ -80,5 +100,9 @@ if [ -n "$hosts" ] && [ "$hosts" != "*" ]; then
     # .env créé avant la 1.0.2 : la liste limite encore les sites analysables.
     echo " Sites limités à : ${hosts//,/, }"
     echo " Pour autoriser tous les sites, supprimer la ligne RGAA_ALLOWED_HOSTS de $PWD/.env, puis relancer ce script."
+fi
+if [ "$relay" = missing ]; then
+    echo " Sites en localhost : Node.js absent, les serveurs qui n'écoutent qu'en IPv6 (::1) ne seront pas"
+    echo " joignables. Installer Node.js, ou lancer le serveur avec --host 127.0.0.1."
 fi
 echo " Arrêt : ${compose[*]} down"
