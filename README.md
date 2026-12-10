@@ -36,6 +36,28 @@ le script crée et démarre lui-même la machine virtuelle Podman si besoin.
 Tous les sites peuvent être analysés, sans réglage. Pour limiter l'outil à certains sites (tableau de bord ouvert
 sur le réseau), voir `RGAA_ALLOWED_HOSTS` dans `.env.example`.
 
+### Captures d'écran
+
+#### Accueil
+
+<img width="1038" height="951" alt="image" src="https://github.com/user-attachments/assets/25b81486-9cc6-4125-b655-962aaa17afe4" />
+
+#### Mes analyses
+
+<img width="1038" height="435" alt="image" src="https://github.com/user-attachments/assets/fab65000-d3c4-4b72-98d7-e7a4d73896b3" />
+
+#### Synthèse
+
+<img width="1038" height="828" alt="image" src="https://github.com/user-attachments/assets/7b37f10f-d03a-4965-908d-8ffdc7e61d09" />
+
+#### Résultats
+
+<img width="1022" height="913" alt="image" src="https://github.com/user-attachments/assets/c300f54d-07ec-4f5f-92ef-9a57a587aef1" />
+
+#### Rapports
+
+<img width="987" height="436" alt="image" src="https://github.com/user-attachments/assets/0f6d247c-6b00-4201-91ad-361981c50023" />
+
 ### Site lancé sur cet ordinateur (`localhost`)
 
 Un site en développement (`http://localhost:4200`, `http://localhost:3000`…) s'analyse tel quel, sans rien
