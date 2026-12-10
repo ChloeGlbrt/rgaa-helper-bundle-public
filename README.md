@@ -25,6 +25,24 @@ sur le réseau), voir `RGAA_ALLOWED_HOSTS` dans `.env.example`.
 
 Le jeton est créé automatiquement au premier lancement et gardé dans `.env`.
 
+### Analyser un site lancé sur cet ordinateur (`localhost`)
+
+Un site en développement (`http://localhost:4200`, `http://localhost:3000`…) s'analyse tel quel : écrire
+`localhost` dans `baseUrl` et dans le scénario. RGAA Helper relaie ces adresses vers l'ordinateur qui fait
+tourner le conteneur, sans rien changer à l'adresse vue par le site (cookies, redirections et en-têtes restent
+ceux de `localhost`).
+
+Sous macOS, beaucoup de serveurs de développement (Angular, Vite…) n'écoutent qu'en IPv6, sur `::1`, qu'un
+conteneur ne peut pas joindre. Si Node.js est installé, `start.sh` lance aussi un petit relais
+(`host-relay.mjs`) qui repère ces serveurs et les rend joignables : rien à faire. Le relais s'arrête tout seul
+avec le tableau de bord ; son journal est dans `host-relay.log`. Après un redémarrage de l'ordinateur, relancer
+`./start.sh` pour le relancer.
+
+Sans Node.js (ou sous Windows et Linux), un serveur qui n'écoute que sur `::1` reste injoignable ; l'analyse
+l'indique. Il suffit alors de lancer le serveur avec `--host 127.0.0.1` (par exemple
+`ng serve --host 127.0.0.1`), sans modifier le projet. Pour limiter l'outil à certains sites (tableau de bord ouvert
+sur le réseau), voir `RGAA_ALLOWED_HOSTS` dans `.env.example`.
+
 ## Arrêter, mettre à jour, tout effacer
 
 ```bash
